@@ -12,6 +12,7 @@ public class HotkeyChordTests
     [InlineData("Ctrl+Alt+Space", HotkeyModifiers.Ctrl | HotkeyModifiers.Alt, "Space")]
     [InlineData("Ctrl+Alt+1", HotkeyModifiers.Ctrl | HotkeyModifiers.Alt, "1")]
     [InlineData("Win+F12", HotkeyModifiers.Win, "F12")]
+    [InlineData("Win+Shift+`", HotkeyModifiers.Win | HotkeyModifiers.Shift, "`")]
     [InlineData("Ctrl++", HotkeyModifiers.Ctrl, "+")]
     public void Parses_valid_chords(string text, HotkeyModifiers mods, string key)
     {

@@ -15,7 +15,7 @@ using Switchboard.Windows.Tracking;
 namespace Switchboard.App.Switcher;
 
 /// <summary>
-/// The Ctrl+` overlay switcher (ADR-0016): a centered card grid with live DWM thumbnails,
+/// The overlay switcher (default Win+`) (ADR-0016): a centered card grid with live DWM thumbnails,
 /// fuzzy filter, arrows, 1–9, Enter and Esc. Activatable by design — the sanctioned
 /// exception to invariant 7 that ADR-0012 reserved for this window.
 /// </summary>

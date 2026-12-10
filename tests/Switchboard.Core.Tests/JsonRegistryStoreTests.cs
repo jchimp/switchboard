@@ -73,7 +73,7 @@ public sealed class JsonRegistryStoreTests : IDisposable
             """);
 
         var loaded = await new JsonRegistryStore(path).LoadAsync();
-        Assert.True(loaded.HideFromTaskbar);
+        Assert.False(loaded.HideFromTaskbar);
         Assert.False(loaded.Strip.AutoHide);
         Assert.Equal(2, loaded.Strip.HiddenThickness);
         Assert.Equal(800, loaded.Strip.CollapseDelayMs);
@@ -197,12 +197,12 @@ public sealed class JsonRegistryStoreTests : IDisposable
         var store = new JsonRegistryStore(PathFor("switchboard.json"));
         await store.SaveAsync(new RegistryFile
         {
-            HideFromTaskbar = false, // the non-default value, so the round trip proves something
+            HideFromTaskbar = true, // the non-default value, so the round trip proves something
             Strip = new StripSettings { AutoHide = true, HiddenThickness = 3, CollapseDelayMs = 500 },
         });
 
         var loaded = await store.LoadAsync();
-        Assert.False(loaded.HideFromTaskbar);
+        Assert.True(loaded.HideFromTaskbar);
         Assert.True(loaded.Strip.AutoHide);
         Assert.Equal(3, loaded.Strip.HiddenThickness);
         Assert.Equal(500, loaded.Strip.CollapseDelayMs);

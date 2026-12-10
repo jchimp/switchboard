@@ -25,10 +25,10 @@ public sealed record RegistryFile
     public IReadOnlyList<StatusRule> GlobalStatusRules { get; init; } = StatusRule.Defaults;
 
     /// <summary>
-    /// Remove bound windows' taskbar buttons while bound; restored on unbind and on exit. On by
-    /// default since ADR-0009's amendment; files that already say false keep it.
+    /// Remove bound windows' taskbar buttons while bound; restored on unbind and on exit. Off by
+    /// default: on Windows 11 it also drops them from Alt+Tab (ADR-0009, second amendment).
     /// </summary>
-    public bool HideFromTaskbar { get; init; } = true;
+    public bool HideFromTaskbar { get; init; }
 
     /// <summary>Detect output in unfocused terminals by sampling window pixels (ADR-0013).</summary>
     public bool ThumbnailMotionEnabled { get; init; } = true;
@@ -141,12 +141,13 @@ public sealed record StripSettings
 /// <summary>Hotkey chords in a compact, human-editable form, e.g. <c>"Ctrl+Alt+N"</c>.</summary>
 public sealed record HotkeySettings
 {
-    public string OpenSwitcher { get; init; } = "Ctrl+`";
+    /// <summary>Win, not Ctrl: Ctrl+` and Ctrl+Shift+` are VS Code's terminal keys.</summary>
+    public string OpenSwitcher { get; init; } = "Win+`";
 
     /// <summary>Launches straight from the quick-launch defaults, bypassing the picker (ADR-0017).</summary>
     public string NewTerminalQuiet { get; init; } = "Ctrl+Alt+Shift+N";
 
-    public string CycleRecent { get; init; } = "Ctrl+Shift+`";
+    public string CycleRecent { get; init; } = "Win+Shift+`";
 
     public string NewTerminal { get; init; } = "Ctrl+Alt+N";
 

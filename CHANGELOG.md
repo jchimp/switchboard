@@ -6,6 +6,16 @@ that section into the release section and its text becomes the GitHub release no
 
 ## Unreleased
 
+### Changed
+
+- **Switcher hotkeys no longer clash with VS Code.** New installs open the switcher with
+  `` Win+` `` and cycle recent terminals with `` Win+Shift+` ``. An existing setup keeps its
+  chords; change them in Settings → Hotkeys.
+- **Terminals stay in Alt+Tab on new installs.** On Windows 11, hiding terminals from the taskbar
+  also removes them from Alt+Tab, so new installs no longer hide them. The setting is now named
+  "Hide bound windows from the taskbar and Alt+Tab". An existing setup keeps its choice; to get
+  Alt+Tab back, untick it in Settings → Edge strip.
+
 ## 0.1.6 (2026-11-27)
 
 ### Changed

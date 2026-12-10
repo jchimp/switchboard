@@ -43,3 +43,9 @@ reserved the exception: "the M3 overlay switcher … is activatable by design."
   browser, not the last terminal (the `RailEditPopup` precedent).
 - If the foreground lock still refuses focus on some hardware, the filter box will not
   type; the fix belongs in `WindowFocuser`, not a new P/Invoke site (invariant 2).
+
+## Amendment (2026-12-09): default chords move to Win
+`Ctrl+`` and `Ctrl+Shift+`` are VS Code's "toggle terminal" and "new terminal" keys, so the
+defaults took them from the editor. `openSwitcher` now defaults to `Win+`` and `cycleRecent`
+to `Win+Shift+``. Existing registry files hold explicit chords and keep them; rebind in
+Settings → Hotkeys.
