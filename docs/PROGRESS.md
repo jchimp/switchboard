@@ -21,7 +21,7 @@ removed; the rail's "Adopt as…" stays. Store tests pass; the checks below are 
 now re-applies to open windows. Store tests pass; the checks below are open.
 - [ ] 3 terminals open, box unticked, then tick Settings → Edge strip → "Hide bound windows from the taskbar" → all 3 buttons leave the taskbar within about 1 s
 - [ ] Untick it → all 3 buttons come back
-- [ ] Quit Switchboard, rename `switchboard.json`, start it → the new file has `"hideFromTaskbar": true` and the starter terminals open with no taskbar buttons
+- [ ] Quit Switchboard, rename `switchboard.json`, start it → the new file has `"hideFromTaskbar": false` and the starter terminals have taskbar buttons and show in Alt+Tab (default reversed 2026-12-09)
 - [ ] Flag on: minimize and restore a bound window, then run `Write-Host "$([char]27)]9;4;1;50$([char]7)"` in it → no button comes back (if one does, that is review finding M-2; separate PR)
 
 ## Launch guard checks (branch `launch-in-flight-guard`)
@@ -228,7 +228,8 @@ M3 code-complete on branch `m3-switcher-picker` (built on `rail-stacked-thumbs`,
 - Default `openSwitcher` / `cycleRecent` moved from `Ctrl+`` / `Ctrl+Shift+`` to `Win+`` /
   `Win+Shift+`` (VS Code conflict; ADR-0016 amendment). Existing files keep their chords.
 - Found: on Windows 11, `ITaskbarList::DeleteTab` also drops the window from Alt+Tab, against
-  what ADR-0009 assumed. Fix direction pending a decision.
+  what ADR-0009 assumed. `hideFromTaskbar` defaults to off again and the setting says
+  "taskbar and Alt+Tab" (ADR-0009, second amendment). Existing files keep their value.
 
 ### 2026-09-08 (M4)
 - M4 planned with Jeremy and built on `m4-settings-ui`. Four decisions taken up front: the UI

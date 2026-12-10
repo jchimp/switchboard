@@ -38,9 +38,9 @@ public sealed class RegistryFileTests
     }
 
     [Fact]
-    public void First_run_hides_bound_windows_from_the_taskbar()
+    public void First_run_keeps_bound_windows_in_the_taskbar_and_alt_tab()
     {
-        Assert.True(RegistryFile.FirstRun.HideFromTaskbar);
+        Assert.False(RegistryFile.FirstRun.HideFromTaskbar);
     }
 
     [Fact]

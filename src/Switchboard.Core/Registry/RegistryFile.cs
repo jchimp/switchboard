@@ -25,10 +25,10 @@ public sealed record RegistryFile
     public IReadOnlyList<StatusRule> GlobalStatusRules { get; init; } = StatusRule.Defaults;
 
     /// <summary>
-    /// Remove bound windows' taskbar buttons while bound; restored on unbind and on exit. On by
-    /// default since ADR-0009's amendment; files that already say false keep it.
+    /// Remove bound windows' taskbar buttons while bound; restored on unbind and on exit. Off by
+    /// default: on Windows 11 it also drops them from Alt+Tab (ADR-0009, second amendment).
     /// </summary>
-    public bool HideFromTaskbar { get; init; } = true;
+    public bool HideFromTaskbar { get; init; }
 
     /// <summary>Detect output in unfocused terminals by sampling window pixels (ADR-0013).</summary>
     public bool ThumbnailMotionEnabled { get; init; } = true;

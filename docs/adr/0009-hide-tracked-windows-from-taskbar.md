@@ -33,3 +33,19 @@ to reach it. A taskbar button per terminal is the sprawl this product exists to 
   settings save muted the hot reload that did the re-apply, so it reached only later binds.
 - The consequence above stands and is accepted: while Switchboard is not running, a hidden,
   minimized terminal is reachable only through Alt-Tab.
+
+## Amendment (2026-12-09): off by default, and it hides from Alt+Tab too
+The Decision assumed `DeleteTab` leaves the window in Alt+Tab. On Windows 11 it does not: with
+the flag on, bound terminals are missing from Alt+Tab, and they return when it is turned off
+(checked by hand on 10.0.26300). Windows builds both lists from the same window list, so no
+call hides a window from one and keeps it in the other. Taking over Alt+Tab with a low-level
+keyboard hook was rejected: it would replace the Windows switcher for every app, Windows drops
+the hook silently if our UI thread stalls, and security tools treat such a hook like a keylogger.
+
+- `hideFromTaskbar` defaults to **false** again. Losing Alt+Tab without being told costs more
+  than taskbar clutter, and Windows 11's "combine taskbar buttons" already folds the terminals
+  into one icon.
+- The setting reads "Hide bound windows from the taskbar and Alt+Tab", so the cost is stated.
+- No migration, for the reason in the first amendment: existing files keep what they say.
+- The first amendment's consequence is now worse than written: with the flag on, a hidden window
+  is reachable only through Switchboard, even when it is not minimized.

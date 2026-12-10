@@ -707,9 +707,9 @@
           <CheckBox Style="{StaticResource SettingsCheck}" IsChecked="{Binding ClickMinimizesFocused}"
                     Content="Clicking the focused terminal minimizes it" />
           <CheckBox Style="{StaticResource SettingsCheck}" IsChecked="{Binding HideFromTaskbar}"
-                    Content="Hide bound windows from the taskbar" Margin="0,0,0,2" />
+                    Content="Hide bound windows from the taskbar and Alt+Tab" Margin="0,0,0,2" />
           <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,14"
-                     Text="Buttons return when a window is unbound, when this is turned off, and on exit." />
+                     Text="Windows ties the two lists together. Buttons and Alt+Tab entries return when a window is unbound, when this is turned off, and on exit." />
 
           <TextBlock Text="Auto-hide" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,8"
                      Foreground="{StaticResource SettingsText}" />
