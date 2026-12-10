@@ -224,6 +224,12 @@ M3 code-complete on branch `m3-switcher-picker` (built on `rail-stacked-thumbs`,
 
 ## Progress Log
 
+### 2026-12-09
+- Default `openSwitcher` / `cycleRecent` moved from `Ctrl+`` / `Ctrl+Shift+`` to `Win+`` /
+  `Win+Shift+`` (VS Code conflict; ADR-0016 amendment). Existing files keep their chords.
+- Found: on Windows 11, `ITaskbarList::DeleteTab` also drops the window from Alt+Tab, against
+  what ADR-0009 assumed. Fix direction pending a decision.
+
 ### 2026-09-08 (M4)
 - M4 planned with Jeremy and built on `m4-settings-ui`. Four decisions taken up front: the UI
   edits only settings that exist in `RegistryFile`; live-apply rather than Save buttons; the

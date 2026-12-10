@@ -6,6 +6,12 @@ that section into the release section and its text becomes the GitHub release no
 
 ## Unreleased
 
+### Changed
+
+- **Switcher hotkeys no longer clash with VS Code.** New installs open the switcher with
+  `` Win+` `` and cycle recent terminals with `` Win+Shift+` ``. An existing setup keeps its
+  chords; change them in Settings → Hotkeys.
+
 ## 0.1.6 (2026-11-27)
 
 ### Changed

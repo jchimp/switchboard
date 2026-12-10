@@ -54,7 +54,7 @@ public sealed partial class SwitcherViewModel : ObservableObject
         Sync();
         Query = string.Empty; // OnQueryChanged refilters and fixes up the selection
 
-        // MRU preselection: plain Ctrl+` Enter means "switch to recent" (ADR-0015/0016).
+        // MRU preselection: open chord then plain Enter means "switch to recent" (ADR-0015/0016).
         var recent = _session.RecentOrder.FirstOrDefault(n => n != _session.ForegroundName
                                                               && Items.Any(i => i.Name == n));
         Select(Items.FirstOrDefault(i => i.Name == recent) ?? Items.FirstOrDefault());

@@ -141,12 +141,13 @@ public sealed record StripSettings
 /// <summary>Hotkey chords in a compact, human-editable form, e.g. <c>"Ctrl+Alt+N"</c>.</summary>
 public sealed record HotkeySettings
 {
-    public string OpenSwitcher { get; init; } = "Ctrl+`";
+    /// <summary>Win, not Ctrl: Ctrl+` and Ctrl+Shift+` are VS Code's terminal keys.</summary>
+    public string OpenSwitcher { get; init; } = "Win+`";
 
     /// <summary>Launches straight from the quick-launch defaults, bypassing the picker (ADR-0017).</summary>
     public string NewTerminalQuiet { get; init; } = "Ctrl+Alt+Shift+N";
 
-    public string CycleRecent { get; init; } = "Ctrl+Shift+`";
+    public string CycleRecent { get; init; } = "Win+Shift+`";
 
     public string NewTerminal { get; init; } = "Ctrl+Alt+N";
 
